@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RoTranslator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RoTranslator">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">
+    { "imports": { "@anthropic-ai/sdk": "https://esm.sh/@anthropic-ai/sdk@1.14.0" } }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <button class="icon-btn" id="menu-btn" data-icon="menu" data-i18n-label="ariaChats"></button>
+      <div class="header-title"><span id="title"></span><span class="demo-badge" id="demo-badge" data-i18n="demoBadge" hidden></span></div>
+      <button class="icon-btn" id="save-btn" data-icon="bookmark" data-i18n-label="ariaSaveChat"></button>
+      <button class="icon-btn" id="new-btn" data-icon="plus" data-i18n-label="ariaNewChat"></button>
+    </header>
+
+    <main class="feed" id="feed" aria-live="polite"></main>
+
+    <footer class="composer">
+      <div class="composer-row">
+        <button class="icon-btn" id="photo-btn" data-icon="camera" data-i18n-label="ariaPhoto"></button>
+        <input type="file" id="file-input" accept="image/*,application/pdf" hidden>
+        <textarea id="input" rows="1" data-i18n-placeholder="typePlaceholder" data-i18n-label="ariaMessage"></textarea>
+        <button class="icon-btn mic" id="mic-btn" data-icon="mic" data-i18n-label="ariaDictate"></button>
+        <button class="icon-btn" id="send-btn" data-icon="send" data-i18n-label="ariaSend"></button>
+      </div>
+      <div class="composer-tools">
+        <button class="toggle" id="learning-btn" aria-pressed="false" data-i18n="learningToggle"></button>
+        <button class="icon-btn" id="settings-btn" data-icon="settings" data-i18n-label="ariaSettings"></button>
+      </div>
+    </footer>
+  </div>
+
+  <section class="drawer" id="drawer" hidden>
+    <header class="header">
+      <div class="header-title" style="text-align:left" data-i18n="chats"></div>
+      <button class="icon-btn" data-close data-icon="close" data-i18n-label="ariaClose"></button>
+    </header>
+    <div class="drawer-body">
+      <button class="primary-btn" id="drawer-new-btn" data-i18n="newConversation"></button>
+      <ul class="conv-list" id="conv-list"></ul>
+      <p class="note" id="conv-empty" data-i18n="convEmpty"></p>
+      <button class="menu-row" data-open="help"><span data-i18n="help"></span><span class="hint" data-icon="chevron"></span></button>
+      <button class="menu-row" data-open="settings"><span data-i18n="settings"></span><span class="hint" data-icon="chevron"></span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="settings" hidden>
+    <header class="header">
+      <button class="icon-btn" data-close data-icon="back" data-i18n-label="ariaBack"></button>
+      <div class="header-title" data-i18n="settings"></div>
+      <span style="width:26px"></span>
+    </header>
+    <div class="screen-body">
+      <button class="menu-row" data-open="keys"><span data-i18n="apiKeys"></span><span class="hint" id="keys-hint" data-icon="chevron"></span></button>
+      <div class="field">
+        <label for="model-select" data-i18n="model"></label>
+        <select id="model-select">
+          <option value="sonnet" data-i18n="modelSonnet"></option>
+          <option value="haiku" data-i18n="modelHaiku"></option>
+          <option value="opus" data-i18n="modelOpus"></option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="lang-select" data-i18n="interfaceLanguage"></label>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="uk">Українська</option>
+        </select>
+      </div>
+      <label class="menu-row"><span data-i18n="speakTranslation"></span><input type="checkbox" id="autospeak-check"></label>
+      <label class="menu-row"><span data-i18n="learningDefault"></span><input type="checkbox" id="learning-check"></label>
+      <label class="menu-row"><span data-i18n="demoMode"></span><input type="checkbox" id="demo-check"></label>
+      <button class="menu-row" data-open="help"><span data-i18n="help"></span><span class="hint" data-icon="chevron"></span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="keys" hidden>
+    <header class="header">
+      <button class="icon-btn" data-close data-icon="back" data-i18n-label="ariaBack"></button>
+      <div class="header-title" data-i18n="apiKeys"></div>
+      <span style="width:26px"></span>
+    </header>
+    <div class="screen-body" id="keys-locked" hidden>
+      <p class="note" data-i18n="unlockFailed"></p>
+      <button class="primary-btn" id="unlock-retry-btn" data-i18n="tryAgain"></button>
+      <div class="links"><button class="secondary-btn" id="keys-reset-btn" data-i18n="resetKeys"></button></div>
+    </div>
+    <div class="screen-body" id="keys-body">
+      <p class="note" id="nolock-note" data-i18n="noLock" hidden></p>
+      <div class="field">
+        <label data-i18n="currentKeys"></label>
+        <div class="key-value">Anthropic: <span id="anthropic-masked"></span></div>
+        <div class="key-value">OpenAI: <span id="openai-masked"></span></div>
+        <button class="text-btn" id="keys-show-btn" data-i18n="show"></button>
+      </div>
+      <p class="note" data-i18n="newKeysHint"></p>
+      <div class="field">
+        <label for="anthropic-key" data-i18n="keyAnthropic"></label>
+        <div class="key-row">
+          <input id="anthropic-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+          <a class="square-btn" id="anthropic-console-link" target="_blank" rel="noopener" data-icon="external" data-i18n-label="openAnthropicConsole" data-i18n-title="openAnthropicConsole"></a>
+        </div>
+      </div>
+      <div class="field">
+        <label for="openai-key" data-i18n="keyOpenai"></label>
+        <div class="key-row">
+          <input id="openai-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+          <a class="square-btn" id="openai-console-link" target="_blank" rel="noopener" data-icon="external" data-i18n-label="openOpenaiDashboard" data-i18n-title="openOpenaiDashboard"></a>
+        </div>
+      </div>
+      <button class="primary-btn" id="keys-save-btn" data-i18n="saveKeys"></button>
+      <p class="note" data-i18n="keysNote"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="help" hidden>
+    <header class="header">
+      <button class="icon-btn" data-close data-icon="back" data-i18n-label="ariaBack"></button>
+      <div class="header-title" data-i18n="help"></div>
+      <span style="width:26px"></span>
+    </header>
+    <div class="screen-body help" id="help-body"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

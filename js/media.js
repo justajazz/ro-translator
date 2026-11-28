@@ -1,0 +1,41 @@
+// Prepares photos and PDFs for Claude: photos are shrunk on the phone, PDFs are size-checked.
+import { t } from "./i18n.js";
+
+export const MAX_SIDE = 1568;
+export const MAX_PDF_BYTES = 10 * 1024 * 1024;
+const THUMB_SIDE = 160;
+
+export function fitSize(w, h, max = MAX_SIDE) {
+  const scale = Math.min(1, max / Math.max(w, h));
+  return { w: Math.round(w * scale), h: Math.round(h * scale) };
+}
+
+export function checkPdf(sizeBytes) {
+  return sizeBytes > MAX_PDF_BYTES ? t("err_pdf_too_big") : null;
+}
+
+function drawJpeg(image, max, quality) {
+  const { w, h } = fitSize(image.width, image.height, max);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d").drawImage(image, 0, 0, w, h);
+  return canvas.toDataURL("image/jpeg", quality);
+}
+
+export async function prepareImage(file) {
+  const image = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const full = drawJpeg(image, MAX_SIDE, 0.85);
+  const thumb = drawJpeg(image, THUMB_SIDE, 0.7);
+  image.close?.();
+  return { base64: full.split(",")[1], thumb };
+}
+
+export async function preparePdf(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return { base64: btoa(binary), name: file.name };
+}

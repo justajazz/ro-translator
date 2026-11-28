@@ -1,0 +1,14 @@
+{
+  "name": "rotranslator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA translator RU/UA <-> RO powered by Claude",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "fake-indexeddb": "6.2.8"
+  }
+}
