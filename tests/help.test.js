@@ -36,3 +36,11 @@ test("welcome has the two buttons and the help link", () => {
   assert.match(html, /data-action="welcome-demo"/);
   assert.match(html, /data-action="welcome-help"/);
 });
+
+test("help ends with links to the repository and the manual", () => {
+  const html = renderHelp();
+  assert.match(html, /href="https:\/\/github\.com\/justajazz\/ro-translator"[^>]*rel="noopener"/);
+  assert.match(html, /MANUAL\.uk\.md|MANUAL\.ru\.md/);
+  setLang("uk");
+  assert.match(renderHelp(), /Код та інструкції/);
+});

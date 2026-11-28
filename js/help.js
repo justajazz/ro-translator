@@ -38,9 +38,19 @@ export function helpSections() {
   return HELP[getLang()] ?? HELP.en;
 }
 
+const REPO = "https://github.com/justajazz/ro-translator";
+const LINKS = {
+  en: { title: "Source code and instructions", repo: "Repository on GitHub", manual: "Manual (Ukrainian)", file: "MANUAL.uk.md", ru: "Инструкция на русском" },
+  uk: { title: "Код та інструкції", repo: "Репозиторій на GitHub", manual: "Інструкція українською", file: "MANUAL.uk.md", ru: "Инструкция на русском" },
+};
+
 export function renderHelp() {
-  return helpSections().map((s) =>
+  const l = LINKS[getLang()] ?? LINKS.en;
+  const link = (href, label) => `<p><a href="${href}" target="_blank" rel="noopener">${e(label)}</a></p>`;
+  const sections = helpSections().map((s) =>
     `<h3>${e(s.title)}</h3><p>${e(s.text)}</p>${s.example ? `<p class="example">${e(s.example)}</p>` : ""}`).join("");
+  return sections + `<h3>${e(l.title)}</h3>` + link(REPO, l.repo) +
+    link(`${REPO}/blob/main/${l.file}`, l.manual) + link(`${REPO}/blob/main/MANUAL.ru.md`, l.ru);
 }
 
 export function needsWelcome(settings) {
