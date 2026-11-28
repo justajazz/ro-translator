@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   learning: false,
   demo: false,
   lockCredentialId: "",
-  uiLang: "en",
+  uiLang: "uk",
 });
 
 export function loadSettings() {

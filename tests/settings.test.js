@@ -15,7 +15,7 @@ beforeEach(() => { globalThis.localStorage = memoryStorage(); });
 
 test("defaults", () => {
   assert.deepEqual(DEFAULT_SETTINGS, {
-    anthropicKey: "", openaiKey: "", model: "sonnet", autoSpeak: false, learning: false, demo: false, lockCredentialId: "", uiLang: "en",
+    anthropicKey: "", openaiKey: "", model: "sonnet", autoSpeak: false, learning: false, demo: false, lockCredentialId: "", uiLang: "uk",
   });
   assert.deepEqual(loadSettings(), DEFAULT_SETTINGS);
 });

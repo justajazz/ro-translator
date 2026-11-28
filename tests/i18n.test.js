@@ -44,7 +44,7 @@ test("rendered turns follow the language", () => {
   assert.match(html, />Повторити</);
 });
 
-test("interface language defaults to English", () => {
+test("interface language defaults to Ukrainian", () => {
   globalThis.localStorage = { getItem: () => null, setItem() {} };
-  assert.equal(loadSettings().uiLang, "en");
+  assert.equal(loadSettings().uiLang, "uk");
 });
