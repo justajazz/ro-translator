@@ -1,7 +1,7 @@
 // Service worker: keeps the app shell on the phone so the app opens without a connection.
 // CACHE_VERSION is a hash of the app files: run `node tools/stamp-sw.mjs` after any change (a test checks it).
 // The origin justajazz.github.io is shared with other sites, so only caches named rotranslator-* are touched.
-const CACHE_VERSION = "rotranslator-7399de64f4";
+const CACHE_VERSION = "rotranslator-ba5b828798";
 
 const APP_FILES = [
   "./",
@@ -19,6 +19,7 @@ const APP_FILES = [
   "js/context.js",
   "js/help.js",
   "js/demoClient.js",
+  "js/dialog.js",
   "js/guard.js",
   "js/i18n.js",
   "js/icons.js",

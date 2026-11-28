@@ -16,6 +16,7 @@ import { checkPdf, prepareImage, preparePdf } from "./media.js";
 import { isLockAvailable, createLock, unlock, maskKey } from "./lock.js";
 import { renderHelp, renderWelcome, needsWelcome } from "./help.js";
 import { applyIcons, icon } from "./icons.js";
+import { askText, askConfirm, askChoice } from "./dialog.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -147,7 +148,7 @@ export async function send(rawText, attachment = null) {
     id: newId(),
     convId: state.conv.id,
     createdAt: Date.now(),
-    input: { text: cleaned, mode, attachment: attachment ? { kind: attachment.kind, name: attachment.name, thumb: attachment.thumb ?? null } : null },
+    input: { text: cleaned, mode, attachment: attachment ? { kind: attachment.kind, name: attachment.name, thumb: attachment.thumb ?? null, full: attachment.full ?? null } : null },
     historyText: wrapInput({ mode, ourLang: state.conv.ourLang, learning: state.learning, text }),
     result: null,
     error: null,
@@ -290,8 +291,8 @@ async function saveKeys() {
   toast(t("toastKeysSaved"));
 }
 
-function resetKeys() {
-  if (!confirm(t("resetConfirm"))) return;
+async function resetKeys() {
+  if (!(await askConfirm(t("resetConfirm"), t("resetKeys")))) return;
   updateSettings({ anthropicKey: "", openaiKey: "", lockCredentialId: "" });
   showKeysBody(true);
 }
@@ -334,6 +335,13 @@ async function onFeedClick(event) {
     case "welcome-help":
       openScreen("help");
       break;
+    case "view-image": {
+      const att = turn?.input.attachment;
+      if (!att) return;
+      $("viewer-img").src = att.full ?? att.thumb;
+      $("viewer").hidden = false;
+      break;
+    }
     default:
       document.dispatchEvent(new CustomEvent("turn-action", { detail: { action: btn.dataset.action, turn } }));
   }
@@ -346,14 +354,21 @@ async function onConvListClick(event) {
   const id = item.dataset.convId;
   if (menuBtn) {
     const conv = await state.db.getConversation(id);
-    const name = prompt(t("promptRename"), conv.title);
-    if (name === null) return;
-    if (name.trim()) {
-      await state.db.renameConversation(id, name.trim());
-      if (state.conv.id === id) state.conv.title = name.trim();
-    } else if (confirm(t("deleteChat", { name: conv.title }))) {
+    const choice = await askChoice(conv.title, [
+      { label: t("rename"), value: "rename" },
+      { label: t("deleteAction"), value: "delete", kind: "danger" },
+    ]);
+    if (choice === "rename") {
+      const name = await askText(t("promptRename"), conv.title);
+      if (!name) return;
+      await state.db.renameConversation(id, name);
+      if (state.conv.id === id) state.conv.title = name;
+    } else if (choice === "delete") {
+      if (!(await askConfirm(t("deleteChat", { name: conv.title }), t("deleteAction")))) return;
       await state.db.deleteConversation(id);
       if (state.conv.id === id) await openConversation(await state.db.getScratch(Date.now()));
+    } else {
+      return;
     }
     renderHeader();
     await renderDrawer();
@@ -366,6 +381,7 @@ async function onConvListClick(event) {
 function bindEvents() {
   $("send-btn").addEventListener("click", () => send($("input").value));
   $("mic-btn").addEventListener("click", onMicClick);
+  $("viewer").addEventListener("click", () => { $("viewer").hidden = true; $("viewer-img").src = ""; });
   $("photo-btn").addEventListener("click", () => $("file-input").click());
   $("file-input").addEventListener("change", onFileChosen);
   $("input").addEventListener("input", autoGrow);
@@ -382,9 +398,9 @@ function bindEvents() {
     $("drawer").hidden = true;
   });
   $("save-btn").addEventListener("click", async () => {
-    const name = prompt(t("promptSaveAs"), "");
-    if (!name?.trim()) return;
-    state.conv = await state.db.saveConversation(state.conv.id, name.trim());
+    const name = await askText(t("promptSaveAs"), "");
+    if (!name) return;
+    state.conv = await state.db.saveConversation(state.conv.id, name);
     renderHeader();
     toast(t("toastChatSaved"));
   });
@@ -431,7 +447,7 @@ async function onFileChosen(event) {
       await send($("input").value, { kind: "pdf", name: pdf.name, base64: pdf.base64 });
     } else if (file.type.startsWith("image/")) {
       const image = await prepareImage(file);
-      await send($("input").value, { kind: "image", name: file.name, base64: image.base64, thumb: image.thumb });
+      await send($("input").value, { kind: "image", name: file.name, base64: image.base64, thumb: image.thumb, full: `data:image/jpeg;base64,${image.base64}` });
     } else {
       toast(t("err_file_type"));
     }

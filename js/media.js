@@ -3,7 +3,7 @@ import { t } from "./i18n.js";
 
 export const MAX_SIDE = 1568;
 export const MAX_PDF_BYTES = 10 * 1024 * 1024;
-const THUMB_SIDE = 160;
+export const THUMB_SIDE = 480;
 
 export function fitSize(w, h, max = MAX_SIDE) {
   const scale = Math.min(1, max / Math.max(w, h));
@@ -26,7 +26,7 @@ function drawJpeg(image, max, quality) {
 export async function prepareImage(file) {
   const image = await createImageBitmap(file, { imageOrientation: "from-image" });
   const full = drawJpeg(image, MAX_SIDE, 0.85);
-  const thumb = drawJpeg(image, THUMB_SIDE, 0.7);
+  const thumb = drawJpeg(image, THUMB_SIDE, 0.85);
   image.close?.();
   return { base64: full.split(",")[1], thumb };
 }

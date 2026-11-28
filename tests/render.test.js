@@ -95,6 +95,7 @@ test("photo turn shows the thumbnail and a readable translation", () => {
     result: result({ source_lang: "ro", translation: "Выход", back_translation: "" }),
   }), { learning: false });
   assert.match(html, /<img class="thumb" src="data:image\/jpeg;base64,AAA"/);
+  assert.match(html, /<button class="thumb-btn" data-action="view-image" data-turn-id="t1"/);
   assert.match(html, /class="plain">Выход</);
 });
 

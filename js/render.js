@@ -19,10 +19,10 @@ const button = (action, id, label, icon) =>
 const COPY_ICON = icon("copy");
 const SPEAK_ICON = icon("volume");
 
-function attachmentHtml(att) {
+function attachmentHtml(att, id) {
   if (!att) return "";
   if (att.kind === "image" && att.thumb) {
-    return `<img class="thumb" src="${e(att.thumb)}" alt="${e(att.name || t("photo"))}">`;
+    return `<button class="thumb-btn" data-action="view-image" data-turn-id="${e(id)}" aria-label="${e(t("ariaOpenPhoto"))}"><img class="thumb" src="${e(att.thumb)}" alt="${e(att.name || t("photo"))}"></button>`;
   }
   return `<div class="file">${icon("file")} ${e(att.name || t("document"))}</div>`;
 }
@@ -37,7 +37,7 @@ function sourceLine(turn, { tag, transcription, speak }) {
   const text = turn.input.text ? `<span class="src">${e(turn.input.text)}</span>` : "";
   const tc = transcription ? ` <span class="tc">[${e(transcription)}]</span>` : "";
   const sp = speak ? ` ${button("speak-source", turn.id, t("ariaSpeak"), SPEAK_ICON)}` : "";
-  return `<div class="tag">${tag}</div>${attachmentHtml(turn.input.attachment)}<div class="line">${text}${tc}${sp}</div>`;
+  return `<div class="tag">${tag}</div>${attachmentHtml(turn.input.attachment, turn.id)}<div class="line">${text}${tc}${sp}</div>`;
 }
 
 function bodyHtml(turn, learning) {
@@ -80,7 +80,7 @@ export function renderTurn(turn, { learning }) {
   if (turn.result) {
     body = bodyHtml(turn, learning);
   } else {
-    body = `${attachmentHtml(turn.input.attachment)}<div class="line"><span class="src">${e(turn.input.text)}</span></div>`;
+    body = `${attachmentHtml(turn.input.attachment, turn.id)}<div class="line"><span class="src">${e(turn.input.text)}</span></div>`;
     body += turn.error
       ? `<div class="err"><span>${e(turn.error)}</span><button class="text-btn" data-action="retry" data-turn-id="${e(turn.id)}">${e(t("retry"))}</button></div>`
       : `<div class="pending">${e(t("translating"))}</div>`;
