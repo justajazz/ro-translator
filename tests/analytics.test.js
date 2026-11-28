@@ -4,8 +4,8 @@ import { GOATCOUNTER_CODE, scriptAttrs, eventFor, initAnalytics, countEvent, CON
 
 const turn = (mode, attachment = null) => ({ input: { text: "x", mode, attachment } });
 
-test("counter is off until a code is set", () => {
-  assert.equal(GOATCOUNTER_CODE, "");
+test("counter code is set and an empty code turns it off", () => {
+  assert.equal(GOATCOUNTER_CODE, "rotranslator");
   assert.equal(initAnalytics(""), false);
   assert.doesNotThrow(() => countEvent("translate"));
 });

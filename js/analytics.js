@@ -1,6 +1,6 @@
 // Usage counter (GoatCounter): counts only event names, never texts, keys or languages.
 
-export const GOATCOUNTER_CODE = ""; // set to the GoatCounter site code, e.g. "rotranslator"
+export const GOATCOUNTER_CODE = "rotranslator"; // https://rotranslator.goatcounter.com
 
 export const CONSOLE_LINKS = {
   anthropic: "https://platform.claude.com/settings/keys",
