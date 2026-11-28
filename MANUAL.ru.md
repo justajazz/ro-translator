@@ -11,6 +11,9 @@ RoTranslator переводит с русского или украинског�
 Адрес: **https://justajazz.github.io/ro-translator/**
 
 - **Android (Chrome):** откройте адрес → меню ⋮ → **Add to Home screen** (или **Install app**).
+- **Android, ссылка открыта из мессенджера** (вверху крестик, в меню надпись «Running in Chrome»): меню ⋮ →
+  **Install and create shortcut** → **Install**. Если такого пункта нет — **Open in Chrome browser**, дальше
+  как в пункте выше.
 - **iPhone (Safari):** откройте адрес → кнопка **Share** → **Add to Home Screen**.
 
 Дальше открывайте приложение с иконки на главном экране. На iPhone ключи вводите **уже в
