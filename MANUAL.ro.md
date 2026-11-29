@@ -21,6 +21,9 @@ De acum înainte deschideți aplicația din pictograma de pe ecranul principal. 
 
 Fără chei puteți încerca modul demo: butonul **Спробувати демо** (Încearcă demo; traducerea nu este reală).
 
+<p align="center"><img src="docs/screenshots/ro/welcome.png" width="270" alt="Prima pornire"><br><sub>Prima pornire</sub></p>
+
+
 Aplicația pornește în ucraineană. Pentru română: ⚙ → **Мова інтерфейсу** (Limba interfeței) → **Română**.
 Tot acolo este disponibilă și engleza.
 
@@ -38,12 +41,17 @@ Aveți nevoie de două chei. În ambele console vă puteți conecta cu un cont G
 2. **Settings → Billing** — alimentați contul cu câțiva dolari.
 3. **API keys → Create new secret key**, numele `RoTranslator`, copiați cheia (`sk-…`).
 
+Ghidurile pas cu pas ale serviciilor (în engleză): [Anthropic](https://platform.claude.com/docs/en/get-api-key) · [OpenAI](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key).
+
 **Limită de cheltuieli.** Setați în ambele console o limită lunară (de exemplu, 10 $ și 5 $), ca să nu
 apară cheltuieli neprevăzute.
 
 **Introducerea în aplicație:** ⚙ → **Chei API** → lipiți cheile → **Salvează cheile**. Butoanele cu
 săgeată de lângă câmpuri deschid consola potrivită. La prima salvare aplicația pornește blocarea: de
 atunci ecranul cheilor se deschide doar cu Face ID, amprenta sau PIN-ul telefonului.
+
+<p align="center"><img src="docs/screenshots/ro/keys.png" width="270" alt="Ecranul cheilor API"><br><sub>Ecranul cheilor API</sub></p>
+
 
 **Ați pierdut telefonul?** Ștergeți cheile `RoTranslator` din ambele console — nu vor mai funcționa
 imediat.
@@ -55,24 +63,45 @@ imediat.
   traducerea în română, cu gri, apare traducerea înapoi, ca să verificați sensul.
 - **Citire și copiere.** Butonul difuzor citește textul românesc cu voce tare — util la magazin sau la
   medic. Butonul de copiere vă permite să lipiți traducerea în WhatsApp.
+
+<p align="center"><img src="docs/screenshots/ro/chat.png" width="270" alt="Traducere în ambele sensuri, cu învățarea pornită"><br><sub>Traducere în ambele sensuri, cu învățarea pornită</sub></p>
+
 - **Conversații din WhatsApp.** Copiați mai multe mesaje și lipiți-le: ora și numele se elimină, fiecare
   rând se traduce.
+
+<p align="center"><img src="docs/screenshots/ro/whatsapp.png" width="270" alt="Mesaje lipite din WhatsApp și un răspuns"><br><sub>Mesaje lipite din WhatsApp și un răspuns</sub></p>
+
 - **Întrebări pentru Claude.** Începeți mesajul cu `?`: „? ce vrea să spună”, „? cum să spun mai
   politicos”. Răspunsul lui Claude este marcat separat, nu poate fi confundat cu o traducere.
+
+<p align="center"><img src="docs/screenshots/ro/chat-question.png" width="270" alt="O întrebare pentru Claude"><br><sub>O întrebare pentru Claude</sub></p>
+
 - **Fotografii și PDF.** Butonul cameră: faceți o fotografie, alegeți o captură de ecran sau un PDF (până
   la 10 MB). Textul scurt (un panou, un ambalaj) se traduce integral; pentru un document lung primiți
   mai întâi un rezumat — ce este, ce vi se cere, termene și sume — iar traducerea completă prin butonul
   **Traducere completă**.
+
+<p align="center"><img src="docs/screenshots/ro/photo-pdf.png" width="270" alt="Fotografia unui panou și o factură PDF"><br><sub>Fotografia unui panou și o factură PDF</sub></p>
+
 - **Învățare.** Comutatorul **Aa învățare** arată cum se citește româna cu litere chirilice și accent și
   explică până la două cuvinte. Este pornit în fiecare chat, nou sau salvat; atingeți-l ca să-l opriți
   doar pentru chatul curent.
+
+<p align="center"><img src="docs/screenshots/ro/chat-learning-off.png" width="270" alt="Același chat cu învățarea oprită"><br><sub>Același chat cu învățarea oprită</sub></p>
+
 - **Chaturi.** Fiecare pornire începe un chat nou (dacă au trecut peste 30 de minute). Ca să păstrați o
   conversație, atingeți semnul de carte de sus și dați-i un nume („Medic”, „Ana”). Chaturile salvate
   sunt în meniul ☰, unde le puteți redenumi sau șterge.
+
+<p align="center"><img src="docs/screenshots/ro/save-chat.png" width="250" alt="Salvarea unui chat"> <img src="docs/screenshots/ro/chats.png" width="250" alt="Chaturi salvate"><br><sub>Salvarea unui chat · Chaturi salvate</sub></p>
+
 - **Setări** (⚙): modelul (Sonnet — implicit, Haiku — mai rapid și mai ieftin, Opus — cel mai atent),
   citirea automată a traducerii, limba interfeței (English / Українська / Română). Tot acolo apar **cheltuielile aproximative** pentru
   luna aceasta și luna trecută, calculate pe telefon după numărul de tokeni Claude și durata
   înregistrărilor vocale. Soldul rămas nu poate fi aflat prin API — el și sumele exacte se văd doar în console.
+
+<p align="center"><img src="docs/screenshots/ro/settings.png" width="270" alt="Setări și cheltuieli"><br><sub>Setări și cheltuieli</sub></p>
+
 
 ## 4. Fără internet
 

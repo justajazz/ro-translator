@@ -21,6 +21,9 @@ app** — it keeps its data separately from Safari.
 
 Without keys you can try demo mode: the **Try demo** button (the translation is not real).
 
+<p align="center"><img src="docs/screenshots/en/welcome.png" width="270" alt="First launch"><br><sub>First launch</sub></p>
+
+
 The app opens in Ukrainian. To switch to English: ⚙ → **Мова інтерфейсу** (Interface language) →
 **English**. Romanian is available there too.
 
@@ -38,12 +41,17 @@ You need two keys. You can sign in to both consoles with a Google account.
 2. **Settings → Billing** — add a few dollars.
 3. **API keys → Create new secret key**, name it `RoTranslator`, copy the key (`sk-…`).
 
+The services' own step-by-step guides: [Anthropic](https://platform.claude.com/docs/en/get-api-key) · [OpenAI](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key).
+
 **Spending limit.** Set a monthly limit in both consoles (for example, $10 and $5), so that unexpected
 costs are impossible.
 
 **Entering them in the app:** ⚙ → **API keys** → paste the keys → **Save keys**. The arrow buttons next to
 the fields open the right console. On the first save the app turns on a lock: from then on the keys
 screen opens only with Face ID, a fingerprint or the phone PIN.
+
+<p align="center"><img src="docs/screenshots/en/keys.png" width="270" alt="API keys screen"><br><sub>API keys screen</sub></p>
+
 
 **Lost your phone?** Delete the `RoTranslator` keys in both consoles — they stop working at once.
 
@@ -54,25 +62,46 @@ screen opens only with Face ID, a fingerprint or the phone PIN.
   language (in the purple block). Under the Romanian translation, in grey, is the back-translation, so you can check the meaning.
 - **Speak and copy.** The speaker button reads the Romanian text aloud — handy in a shop or at the
   doctor's. The copy button lets you paste the translation into WhatsApp.
+
+<p align="center"><img src="docs/screenshots/en/chat.png" width="270" alt="Translation both ways, learning on"><br><sub>Translation both ways, learning on</sub></p>
+
 - **WhatsApp chats.** Copy several messages and paste them: times and names are removed, each line is
   translated.
+
+<p align="center"><img src="docs/screenshots/en/whatsapp.png" width="270" alt="Pasted WhatsApp messages and a reply"><br><sub>Pasted WhatsApp messages and a reply</sub></p>
+
 - **Questions to Claude.** Start the message with `?`: "? what does he mean", "? how do I say it more
   politely". Claude's answer is marked separately, so it can't be mistaken for a translation.
+
+<p align="center"><img src="docs/screenshots/en/chat-question.png" width="270" alt="A question to Claude"><br><sub>A question to Claude</sub></p>
+
 - **Photos and PDF.** The camera button: take a photo, choose a screenshot or a PDF (up to 10 MB). Short
   text (a sign, a package) is translated in full; for a long document you first get a summary — what it
   is, what is required from you, deadlines and amounts — and the full translation with the
   **Full translation** button.
+
+<p align="center"><img src="docs/screenshots/en/photo-pdf.png" width="270" alt="A sign photo and a PDF bill"><br><sub>A sign photo and a PDF bill</sub></p>
+
 - **Learning.** The **Aa learning** switch shows how to read the Romanian in Cyrillic letters with the
   stress mark, and explains up to two words. It is on in every chat, new or saved; tap it to turn it off
   for the current chat only.
+
+<p align="center"><img src="docs/screenshots/en/chat-learning-off.png" width="270" alt="The same chat with learning off"><br><sub>The same chat with learning off</sub></p>
+
 - **Chats.** Every launch starts a new chat (if more than 30 minutes have passed). To keep a
   conversation, tap the bookmark at the top and give it a name ("Doctor", "Ana"). Saved chats are in the
   ☰ menu, where you can rename or delete them.
+
+<p align="center"><img src="docs/screenshots/en/save-chat.png" width="250" alt="Saving a chat"> <img src="docs/screenshots/en/chats.png" width="250" alt="Saved chats"><br><sub>Saving a chat · Saved chats</sub></p>
+
 - **Settings** (⚙): model (Sonnet — default, Haiku — faster and cheaper, Opus — most careful), speak
   translation automatically, interface language (English / Українська / Română). It also shows **approximate spending** for this
   month and last month, counted on the phone from Claude's token counts and the length of voice
   recordings. The remaining balance can't be read through the API — it and the exact amounts are only in
   the consoles.
+
+<p align="center"><img src="docs/screenshots/en/settings.png" width="270" alt="Settings and spending"><br><sub>Settings and spending</sub></p>
+
 
 ## 4. Offline
 

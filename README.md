@@ -6,7 +6,10 @@
 
 **Адреса застосунку:** https://justajazz.github.io/ro-translator/
 
-**Інструкція для користувачів:** [українською](MANUAL.uk.md) · [русский](MANUAL.ru.md) · [English](MANUAL.en.md) · [română](MANUAL.ro.md)
+**Інструкція зі встановлення та використання:** [українською](MANUAL.uk.md) · [русский](MANUAL.ru.md) · [English](MANUAL.en.md) · [română](MANUAL.ro.md)
+
+<p align="center"><img src="docs/screenshots/uk/chat.png" width="250" alt="Переклад в обидва боки"> <img src="docs/screenshots/uk/photo-pdf.png" width="250" alt="Фото вивіски та PDF-рахунок"><br><sub>Переклад в обидва боки · Фото вивіски та PDF-рахунок</sub></p>
+
 
 ## Можливості
 
