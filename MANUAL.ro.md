@@ -127,4 +127,4 @@ consolă dintr-o singură atingere și creați una nouă.
 | Soldul Anthropic este zero | Alimentați contul în consola Anthropic |
 | Nu s-a putut contacta OpenAI / Cheia OpenAI a fost respinsă | Verificați cheia și soldul OpenAI |
 | Nu există conexiune | Nu aveți internet — atingeți „Reîncearcă” mai târziu |
-| Pe acest telefon nu există o voce românească | Adăugați o voce românească în setările de sinteză vocală ale telefonului |
+| Pe acest dispozitiv nu există o voce românească | Adăugați o voce românească în setările de sinteză vocală ale telefonului |

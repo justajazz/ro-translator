@@ -124,4 +124,4 @@ create a new one.
 | Your Anthropic balance is empty | Add funds in the Anthropic Console |
 | Couldn't reach OpenAI / Your OpenAI key was rejected | Check the OpenAI key and balance |
 | No connection | No internet — tap "Retry" later |
-| No Romanian voice on this phone | Add a Romanian voice in the phone's text-to-speech settings |
+| No Romanian voice on this device | Add a Romanian voice in the phone's text-to-speech settings |
