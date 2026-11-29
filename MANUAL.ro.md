@@ -91,7 +91,7 @@ imediat.
 
 - **Chaturi.** Fiecare pornire începe un chat nou (dacă au trecut peste 30 de minute). Ca să păstrați o
   conversație, atingeți semnul de carte de sus și dați-i un nume („Medic”, „Ana”). Chaturile salvate
-  sunt în meniul ☰, unde le puteți redenumi sau șterge. Într-un chat salvat semnul de carte este verde:
+  sunt în meniul ☰, unde le puteți redenumi, copia sau șterge. Într-un chat salvat semnul de carte este verde:
   atingeți-l ca să redenumiți chatul, să faceți o copie sau să-l ștergeți.
 
 <p align="center"><img src="docs/screenshots/ro/save-chat.png" width="220" alt="Salvarea unui chat"> <img src="docs/screenshots/ro/chats.png" width="220" alt="Chaturi salvate"> <img src="docs/screenshots/ro/chat-menu.png" width="220" alt="Meniul unui chat salvat"><br><sub>Salvarea unui chat · Chaturi salvate · Meniul unui chat salvat</sub></p>

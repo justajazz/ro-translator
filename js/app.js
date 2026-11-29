@@ -363,12 +363,12 @@ async function onConvListClick(event) {
   const id = item.dataset.convId;
   if (menuBtn) {
     const conv = await state.db.getConversation(id);
-    const choice = await askChoice(conv.title, [
-      { label: t("rename"), value: "rename" },
-      { label: t("deleteAction"), value: "delete", kind: "danger" },
-    ]);
+    const choice = await askChoice(conv.title, CHAT_ACTIONS());
     if (choice === "rename") {
       if (!(await renameChat(conv))) return;
+    } else if (choice === "copy") {
+      if (await copyChat(conv)) $("drawer").hidden = true;
+      return;
     } else if (choice === "delete") {
       if (!(await deleteChat(conv))) return;
     } else {
@@ -397,21 +397,30 @@ async function deleteChat(conv) {
   return true;
 }
 
+// The same choices for a saved chat in the chat list (⋮) and behind its bookmark.
+const CHAT_ACTIONS = () => [
+  { label: t("rename"), value: "rename" },
+  { label: t("makeCopy"), value: "copy" },
+  { label: t("deleteAction"), value: "delete", kind: "danger" },
+];
+
+// The copy opens right away, so the user goes on in it.
+async function copyChat(conv) {
+  const name = await askText(t("promptCopyName"), t("copyName", { name: conv.title }));
+  if (!name) return false;
+  await openConversation(await state.db.copyConversation(conv.id, name, Date.now()));
+  toast(t("toastChatCopied"));
+  return true;
+}
+
 // The bookmark in a saved chat.
 async function onSavedChatMenu() {
   const conv = state.conv;
-  const choice = await askChoice(conv.title, [
-    { label: t("rename"), value: "rename" },
-    { label: t("makeCopy"), value: "copy" },
-    { label: t("deleteAction"), value: "delete", kind: "danger" },
-  ]);
+  const choice = await askChoice(conv.title, CHAT_ACTIONS());
   if (choice === "rename") {
     if (await renameChat(conv)) renderHeader();
   } else if (choice === "copy") {
-    const name = await askText(t("promptCopyName"), t("copyName", { name: conv.title }));
-    if (!name) return;
-    await openConversation(await state.db.copyConversation(conv.id, name, Date.now()));
-    toast(t("toastChatCopied"));
+    await copyChat(conv);
   } else if (choice === "delete") {
     await deleteChat(conv);
   }
