@@ -69,7 +69,10 @@ screen opens only with Face ID, a fingerprint or the phone PIN.
   conversation, tap the bookmark at the top and give it a name ("Doctor", "Ana"). Saved chats are in the
   ☰ menu, where you can rename or delete them.
 - **Settings** (⚙): model (Sonnet — default, Haiku — faster and cheaper, Opus — most careful), speak
-  translation automatically, interface language (English / Українська / Română).
+  translation automatically, interface language (English / Українська / Română). It also shows **approximate spending** for this
+  month and last month, counted on the phone from Claude's token counts and the length of voice
+  recordings. The remaining balance can't be read through the API — it and the exact amounts are only in
+  the consoles.
 
 ## 4. Offline
 

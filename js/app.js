@@ -13,6 +13,7 @@ import { createRecorder, isTooShort } from "./recorder.js";
 import { getTranscriber } from "./stt/index.js";
 import { initAnalytics, countEvent, eventFor, CONSOLE_LINKS } from "./analytics.js";
 import { checkPdf, prepareImage, preparePdf } from "./media.js";
+import { claudeCost, speechCost, recordSpend, loadSpend, renderSpend } from "./spend.js";
 import { isLockAvailable, createLock, unlock, maskKey } from "./lock.js";
 import { renderHelp, renderWelcome, needsWelcome } from "./help.js";
 import { applyIcons, icon } from "./icons.js";
@@ -101,6 +102,10 @@ async function openConversation(conv) {
 
 // ---------- sending ----------
 
+function trackClaude(usage, model) {
+  if (!state.settings.demo) recordSpend("claude", claudeCost(usage, model));
+}
+
 function findTurn(id) {
   return state.turns.find((t) => t.id === id);
 }
@@ -110,7 +115,7 @@ async function runTurn(turn, { mode, payload }) {
     const client = await getClient();
     const history = buildHistory(state.turns.filter((t) => t.id !== turn.id && t.createdAt < turn.createdAt));
     const params = buildRequest({ model: state.settings.model, history, userText: turn.historyText, attachment: payload });
-    const result = await askClaude(client, params);
+    const result = await askClaude(client, params, { onUsage: trackClaude });
     turn.result = result;
     turn.error = null;
     if (payload) {
@@ -194,7 +199,7 @@ async function fullTranslation(turnId) {
     const userText = wrapInput({ mode: "full_translation", ourLang: state.conv.ourLang, learning: false, text: "Translate the whole document." });
     const payload = state.payloads.get(turn.id) ?? null;
     toast(t("toastTranslatingDoc"));
-    const result = await askClaude(client, buildRequest({ model: state.settings.model, history, userText, attachment: payload }));
+    const result = await askClaude(client, buildRequest({ model: state.settings.model, history, userText, attachment: payload }), { onUsage: trackClaude });
     turn.fullTranslation = result.translation;
     countEvent("full-translation");
     await state.db.saveTurn(turn);
@@ -225,6 +230,7 @@ function fillSettings() {
   $("autospeak-check").checked = s.autoSpeak;
   $("demo-check").checked = s.demo;
   $("lang-select").value = s.uiLang;
+  $("spend").innerHTML = renderSpend(loadSpend());
 }
 
 function updateSettings(patch) {
@@ -473,6 +479,7 @@ async function onMicClick() {
     toast(t("recognizing"));
     try {
       const text = await getTranscriber(state.settings)(blob);
+      recordSpend("speech", speechCost(ms));
       if (!text) {
         toast(t("err_nothing_heard"));
         return;

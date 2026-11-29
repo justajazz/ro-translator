@@ -97,6 +97,10 @@ export const STRINGS = {
     err_file_type: "Choose a photo or a PDF.",
     err_photo_failed: "Couldn't open this photo.",
     err_unknown: "Something went wrong. Try again.",
+    spendTitle: "Spent this month (approx.)",
+    spendSpeech: "Voice",
+    spendPrev: "Last month",
+    spendNote: "Counted on this phone from Claude's token counts and recording length. Exact amounts are in the consoles.",
   },
   uk: {
     newChat: "Новий чат",
@@ -194,6 +198,10 @@ export const STRINGS = {
     err_file_type: "Виберіть фото або PDF.",
     err_photo_failed: "Не вдалося відкрити це фото.",
     err_unknown: "Щось пішло не так. Спробуйте ще раз.",
+    spendTitle: "Витрати цього місяця (приблизно)",
+    spendSpeech: "Голос",
+    spendPrev: "Минулого місяця",
+    spendNote: "Рахується на цьому телефоні за кількістю токенів Claude і тривалістю записів. Точні суми — в консолях.",
   },
   ro: {
     newChat: "Chat nou",
@@ -291,6 +299,10 @@ export const STRINGS = {
     err_file_type: "Alegeți o fotografie sau un PDF.",
     err_photo_failed: "Fotografia nu a putut fi deschisă.",
     err_unknown: "Ceva nu a mers. Încercați din nou.",
+    spendTitle: "Cheltuieli luna aceasta (aproximativ)",
+    spendSpeech: "Voce",
+    spendPrev: "Luna trecută",
+    spendNote: "Calculate pe acest telefon după numărul de tokeni Claude și durata înregistrărilor. Sumele exacte sunt în console.",
   },
 };
 

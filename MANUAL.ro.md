@@ -70,7 +70,9 @@ imediat.
   conversație, atingeți semnul de carte de sus și dați-i un nume („Medic”, „Ana”). Chaturile salvate
   sunt în meniul ☰, unde le puteți redenumi sau șterge.
 - **Setări** (⚙): modelul (Sonnet — implicit, Haiku — mai rapid și mai ieftin, Opus — cel mai atent),
-  citirea automată a traducerii, limba interfeței (English / Українська / Română).
+  citirea automată a traducerii, limba interfeței (English / Українська / Română). Tot acolo apar **cheltuielile aproximative** pentru
+  luna aceasta și luna trecută, calculate pe telefon după numărul de tokeni Claude și durata
+  înregistrărilor vocale. Soldul rămas nu poate fi aflat prin API — el și sumele exacte se văd doar în console.
 
 ## 4. Fără internet
 

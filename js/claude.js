@@ -57,12 +57,18 @@ function toTranslateError(err) {
   return new TranslateError("unknown", err?.message ?? String(err));
 }
 
-export async function askClaude(client, params) {
+// onUsage gets the token counts of every answer, also one that is refused or unreadable: it is billed.
+export async function askClaude(client, params, { onUsage } = {}) {
   let response;
   try {
     response = await client.beta.messages.create(params);
   } catch (err) {
     throw toTranslateError(err);
+  }
+  try {
+    onUsage?.(response.usage, response.model ?? params.model);
+  } catch {
+    // The counter must never break a translation.
   }
   if (response.stop_reason === "refusal") throw new TranslateError("refusal");
   if (response.stop_reason === "max_tokens") throw new TranslateError("cut_off");
