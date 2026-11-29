@@ -1,0 +1,13 @@
+# rotranslator: copy of the app on the home dev VM, https://rotranslator.dev.lan
+# GitHub Pages ignores this file. `git push dev main` publishes the app on dev.
+services:
+  web:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    # Localhost only: the dev proxy reaches it, the network does not.
+    # The dev push hook reads this line to add the site to the proxy.
+    ports:
+      - "127.0.0.1:3003:80"
+    # Files are served straight from the folder: a push shows on the next page load.
+    volumes:
+      - .:/usr/share/nginx/html:ro
