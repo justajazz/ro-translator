@@ -120,3 +120,23 @@ test("conversation list escapes titles and marks the active one", () => {
   assert.match(html, /class="conv active" data-conv-id="b"/);
   assert.match(html, /data-action="conv-menu" data-conv-id="a"/);
 });
+
+import { sourceText } from "../js/render.js";
+
+test("voice turn shows the text Claude restored instead of the misheard one", () => {
+  const voiced = turn({
+    input: { text: "Бинне ад свинит.", mode: "translate", attachment: null, voice: true },
+    result: result({ source_lang: "ro", translation: "Добро пожаловать.", back_translation: "", recognized_text: "Bine ați venit." }),
+  });
+  const html = renderTurn(voiced, { learning: false });
+  assert.match(html, /class="tag">RO</);
+  assert.match(html, /class="src">Bine ați venit\.</);
+  assert.doesNotMatch(html, /Бинне/);
+  assert.equal(sourceText(voiced), "Bine ați venit.");
+});
+
+test("voice turn without a correction shows what was heard", () => {
+  const voiced = turn({ input: { text: "он на улице?", mode: "translate", attachment: null, voice: true } });
+  assert.match(renderTurn(voiced, { learning: false }), /class="src">он на улице\?</);
+  assert.equal(sourceText(voiced), "он на улице?");
+});

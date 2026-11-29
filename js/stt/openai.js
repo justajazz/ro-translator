@@ -3,8 +3,11 @@ import { extensionFor } from "../recorder.js";
 import { t } from "../i18n.js";
 
 const URL = "https://api.openai.com/v1/audio/transcriptions";
-const MODEL = "gpt-4o-mini-transcribe";
-const HINT = "The speaker talks Russian, Ukrainian or Romanian.";
+const MODEL = "gpt-4o-transcribe";
+// The hint keeps Romanian in Latin letters: without it a short Romanian phrase spoken with an accent
+// can come back as Russian-looking Cyrillic ("Бинне ад свинит" for "Bine ați venit").
+const HINT = "The speaker talks Russian, Ukrainian or Romanian. Write Romanian in Latin letters with diacritics (ă, â, î, ș, ț), never in Cyrillic. " +
+  "Romanian phrases: Bună ziua. Bine ați venit. Aici. Mulțumesc. Cât costă? Unde este?";
 
 // OpenAI error replies (401 and others) come without CORS headers, so the browser reports them as a
 // failed fetch. Online, a failed fetch therefore most likely means a bad key, not a missing connection.

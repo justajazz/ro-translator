@@ -5,7 +5,7 @@ import { createBusyGuard, loadWithRetry } from "./guard.js";
 import { buildRequest, askClaude, describeError, TranslateError } from "./claude.js";
 import { openDb } from "./storage.js";
 import { loadSettings, saveSettings } from "./settings.js";
-import { renderTurn, renderConversationList } from "./render.js";
+import { renderTurn, renderConversationList, sourceText } from "./render.js";
 import { createDemoClient } from "./demoClient.js";
 import { speak } from "./tts.js";
 import { t, setLang, applyStatic } from "./i18n.js";
@@ -130,7 +130,7 @@ async function runTurn(turn, { mode, payload }) {
   renderFeed();
 }
 
-export async function send(rawText, attachment = null) {
+export async function send(rawText, attachment = null, { voice = false } = {}) {
   const cleaned = stripChatExport(rawText.trim());
   if (!cleaned && !attachment) return;
   if (!checkInputLength(cleaned)) {
@@ -148,8 +148,8 @@ export async function send(rawText, attachment = null) {
     id: newId(),
     convId: state.conv.id,
     createdAt: Date.now(),
-    input: { text: cleaned, mode, attachment: attachment ? { kind: attachment.kind, name: attachment.name, thumb: attachment.thumb ?? null, full: attachment.full ?? null } : null },
-    historyText: wrapInput({ mode, ourLang: state.conv.ourLang, learning: state.learning, text }),
+    input: { text: cleaned, mode, voice, attachment: attachment ? { kind: attachment.kind, name: attachment.name, thumb: attachment.thumb ?? null, full: attachment.full ?? null } : null },
+    historyText: wrapInput({ mode, ourLang: state.conv.ourLang, learning: state.learning, text, voice }),
     result: null,
     error: null,
     fullTranslation: null,
@@ -478,7 +478,7 @@ async function onMicClick() {
         return;
       }
       countEvent("voice");
-      await send(text);
+      await send(text, null, { voice: true });
     } catch (err) {
       toast(err.message);
     }
@@ -504,7 +504,7 @@ async function onMicClick() {
 function romanianOf(turn, action) {
   const r = turn?.result;
   if (!r) return "";
-  if (action === "speak-source") return turn.input.text;
+  if (action === "speak-source") return sourceText(turn);
   return r.source_lang === "ro" ? "" : r.translation;
 }
 

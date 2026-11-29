@@ -41,8 +41,10 @@ test("OpenAI request: url, key, model, hint, file name", async () => {
   assert.equal(init.method, "POST");
   assert.equal(init.headers.Authorization, "Bearer sk-test");
   const form = init.body;
-  assert.equal(form.get("model"), "gpt-4o-mini-transcribe");
-  assert.equal(form.get("prompt"), "The speaker talks Russian, Ukrainian or Romanian.");
+  assert.equal(form.get("model"), "gpt-4o-transcribe");
+  assert.match(form.get("prompt"), /Russian, Ukrainian or Romanian/);
+  assert.match(form.get("prompt"), /Romanian in Latin letters/);
+  assert.match(form.get("prompt"), /Bine ați venit/);
   assert.equal(form.get("file").name, "speech.webm");
 });
 

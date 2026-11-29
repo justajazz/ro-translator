@@ -33,8 +33,14 @@ function wordsHtml(words, learning) {
   return `<ul class="words">${items}</ul>`;
 }
 
+// For voice input Claude may restore what was misheard (Romanian written in Cyrillic by sound).
+export function sourceText(turn) {
+  return (turn.input.voice && turn.result?.recognized_text) || turn.input.text;
+}
+
 function sourceLine(turn, { tag, transcription, speak }) {
-  const text = turn.input.text ? `<span class="src">${e(turn.input.text)}</span>` : "";
+  const src = sourceText(turn);
+  const text = src ? `<span class="src">${e(src)}</span>` : "";
   const tc = transcription ? ` <span class="tc">[${e(transcription)}]</span>` : "";
   const sp = speak ? ` ${button("speak-source", turn.id, t("ariaSpeak"), SPEAK_ICON)}` : "";
   return `<div class="tag">${tag}</div>${attachmentHtml(turn.input.attachment, turn.id)}<div class="line">${text}${tc}${sp}</div>`;

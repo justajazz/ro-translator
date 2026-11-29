@@ -80,3 +80,8 @@ test("huge pastes are refused before any request", () => {
   assert.equal(checkInputLength("x".repeat(8000)), true);
   assert.equal(checkInputLength("x".repeat(8001)), false);
 });
+
+test("voice input is marked for Claude, typed input is not", () => {
+  assert.match(wrapInput({ mode: "translate", ourLang: "ru", learning: false, text: "x", voice: true }), /input_method: voice/);
+  assert.doesNotMatch(wrapInput({ mode: "translate", ourLang: "ru", learning: false, text: "x" }), /input_method/);
+});

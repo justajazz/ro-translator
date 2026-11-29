@@ -46,12 +46,13 @@ export function buildHistory(turns, limit = HISTORY_LIMIT) {
     ]);
 }
 
-export function wrapInput({ mode, ourLang, learning, text }) {
+export function wrapInput({ mode, ourLang, learning, text, voice = false }) {
   return [
     "<settings>",
     `mode: ${mode}`,
     `our_language: ${ourLang}`,
     `learning: ${learning ? "on" : "off"}`,
+    ...(voice ? ["input_method: voice"] : []),
     "</settings>",
     "<input>",
     text,
