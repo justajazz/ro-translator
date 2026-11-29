@@ -97,6 +97,18 @@ export async function openDb(name = "rotranslator") {
       return updateConversation({ ...conv, title });
     },
 
+    // A saved copy with its own turns: the copy and the original can then go separate ways.
+    async copyConversation(id, title, now) {
+      const conv = await getConversation(id);
+      const turns = await this.listTurns(id);
+      const copy = { ...conv, id: crypto.randomUUID(), title, saved: true, createdAt: now, updatedAt: now };
+      const { tx, get } = store(["conversations", "turns"], "readwrite");
+      get("conversations").put(copy);
+      for (const turn of turns) get("turns").put({ ...turn, id: crypto.randomUUID(), convId: copy.id });
+      await done(tx);
+      return copy;
+    },
+
     async listConversations() {
       return (await allConversations())
         .filter((c) => c.saved)

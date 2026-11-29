@@ -90,9 +90,10 @@ screen opens only with Face ID, a fingerprint or the phone PIN.
 
 - **Chats.** Every launch starts a new chat (if more than 30 minutes have passed). To keep a
   conversation, tap the bookmark at the top and give it a name ("Doctor", "Ana"). Saved chats are in the
-  ☰ menu, where you can rename or delete them.
+  ☰ menu, where you can rename or delete them. In a saved chat the bookmark is green: tap it to rename
+  the chat, make a copy or delete it.
 
-<p align="center"><img src="docs/screenshots/en/save-chat.png" width="250" alt="Saving a chat"> <img src="docs/screenshots/en/chats.png" width="250" alt="Saved chats"><br><sub>Saving a chat · Saved chats</sub></p>
+<p align="center"><img src="docs/screenshots/en/save-chat.png" width="220" alt="Saving a chat"> <img src="docs/screenshots/en/chats.png" width="220" alt="Saved chats"> <img src="docs/screenshots/en/chat-menu.png" width="220" alt="Menu of a saved chat"><br><sub>Saving a chat · Saved chats · Menu of a saved chat</sub></p>
 
 - **Settings** (⚙): model (Sonnet — default, Haiku — faster and cheaper, Opus — most careful), speak
   translation automatically, interface language (English / Українська / Română). It also shows **approximate spending** for this

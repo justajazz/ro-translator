@@ -64,3 +64,13 @@ test("interface language defaults to Ukrainian", () => {
   globalThis.localStorage = { getItem: () => null, setItem() {} };
   assert.equal(loadSettings().uiLang, "uk");
 });
+
+test("menu of a saved chat: rename, copy, delete in every language", () => {
+  const keys = ["rename", "makeCopy", "deleteAction", "promptCopyName", "copyName", "toastChatCopied", "ariaChatOptions"];
+  for (const lang of ["en", "uk", "ro"]) {
+    for (const k of keys) assert.ok(STRINGS[lang][k], `${lang}.${k}`);
+  }
+  setLang("uk");
+  assert.equal(t("copyName", { name: "Аптека" }), "Аптека (копія)");
+  setLang("en");
+});

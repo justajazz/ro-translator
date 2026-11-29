@@ -66,7 +66,9 @@ function asTranslateError(err) {
 
 function renderHeader() {
   $("title").textContent = state.conv.saved ? state.conv.title : t("newChat");
-  $("save-btn").hidden = state.conv.saved;
+  // The bookmark stays: filled in a saved chat, where it opens rename / copy / delete.
+  $("save-btn").classList.toggle("saved", state.conv.saved);
+  $("save-btn").setAttribute("aria-label", t(state.conv.saved ? "ariaChatOptions" : "ariaSaveChat"));
   $("demo-badge").hidden = !state.settings.demo;
   $("learning-btn").setAttribute("aria-pressed", String(state.learning));
 }
@@ -366,14 +368,9 @@ async function onConvListClick(event) {
       { label: t("deleteAction"), value: "delete", kind: "danger" },
     ]);
     if (choice === "rename") {
-      const name = await askText(t("promptRename"), conv.title);
-      if (!name) return;
-      await state.db.renameConversation(id, name);
-      if (state.conv.id === id) state.conv.title = name;
+      if (!(await renameChat(conv))) return;
     } else if (choice === "delete") {
-      if (!(await askConfirm(t("deleteChat", { name: conv.title }), t("deleteAction")))) return;
-      await state.db.deleteConversation(id);
-      if (state.conv.id === id) await openConversation(await state.db.getScratch(Date.now()));
+      if (!(await deleteChat(conv))) return;
     } else {
       return;
     }
@@ -383,6 +380,41 @@ async function onConvListClick(event) {
   }
   await openConversation(await state.db.getConversation(id));
   $("drawer").hidden = true;
+}
+
+async function renameChat(conv) {
+  const name = await askText(t("promptRename"), conv.title);
+  if (!name) return false;
+  await state.db.renameConversation(conv.id, name);
+  if (state.conv.id === conv.id) state.conv.title = name;
+  return true;
+}
+
+async function deleteChat(conv) {
+  if (!(await askConfirm(t("deleteChat", { name: conv.title }), t("deleteAction")))) return false;
+  await state.db.deleteConversation(conv.id);
+  if (state.conv.id === conv.id) await openConversation(await state.db.getScratch(Date.now()));
+  return true;
+}
+
+// The bookmark in a saved chat.
+async function onSavedChatMenu() {
+  const conv = state.conv;
+  const choice = await askChoice(conv.title, [
+    { label: t("rename"), value: "rename" },
+    { label: t("makeCopy"), value: "copy" },
+    { label: t("deleteAction"), value: "delete", kind: "danger" },
+  ]);
+  if (choice === "rename") {
+    if (await renameChat(conv)) renderHeader();
+  } else if (choice === "copy") {
+    const name = await askText(t("promptCopyName"), t("copyName", { name: conv.title }));
+    if (!name) return;
+    await openConversation(await state.db.copyConversation(conv.id, name, Date.now()));
+    toast(t("toastChatCopied"));
+  } else if (choice === "delete") {
+    await deleteChat(conv);
+  }
 }
 
 function bindEvents() {
@@ -405,6 +437,7 @@ function bindEvents() {
     $("drawer").hidden = true;
   });
   $("save-btn").addEventListener("click", async () => {
+    if (state.conv.saved) return onSavedChatMenu();
     const name = await askText(t("promptSaveAs"), "");
     if (!name) return;
     state.conv = await state.db.saveConversation(state.conv.id, name);

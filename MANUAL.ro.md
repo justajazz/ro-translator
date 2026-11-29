@@ -91,9 +91,10 @@ imediat.
 
 - **Chaturi.** Fiecare pornire începe un chat nou (dacă au trecut peste 30 de minute). Ca să păstrați o
   conversație, atingeți semnul de carte de sus și dați-i un nume („Medic”, „Ana”). Chaturile salvate
-  sunt în meniul ☰, unde le puteți redenumi sau șterge.
+  sunt în meniul ☰, unde le puteți redenumi sau șterge. Într-un chat salvat semnul de carte este verde:
+  atingeți-l ca să redenumiți chatul, să faceți o copie sau să-l ștergeți.
 
-<p align="center"><img src="docs/screenshots/ro/save-chat.png" width="250" alt="Salvarea unui chat"> <img src="docs/screenshots/ro/chats.png" width="250" alt="Chaturi salvate"><br><sub>Salvarea unui chat · Chaturi salvate</sub></p>
+<p align="center"><img src="docs/screenshots/ro/save-chat.png" width="220" alt="Salvarea unui chat"> <img src="docs/screenshots/ro/chats.png" width="220" alt="Chaturi salvate"> <img src="docs/screenshots/ro/chat-menu.png" width="220" alt="Meniul unui chat salvat"><br><sub>Salvarea unui chat · Chaturi salvate · Meniul unui chat salvat</sub></p>
 
 - **Setări** (⚙): modelul (Sonnet — implicit, Haiku — mai rapid și mai ieftin, Opus — cel mai atent),
   citirea automată a traducerii, limba interfeței (English / Українська / Română). Tot acolo apar **cheltuielile aproximative** pentru

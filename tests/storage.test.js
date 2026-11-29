@@ -105,3 +105,28 @@ test("renameConversation changes the title", async () => {
   await db.renameConversation(c.id, "New");
   assert.equal((await db.getConversation(c.id)).title, "New");
 });
+
+test("copyConversation makes a saved copy with its own turns and leaves the original alone", async () => {
+  const db = await freshDb();
+  const t = 1_000_000;
+  const src = await db.getScratch(t);
+  await db.saveConversation(src.id, "Pharmacy");
+  await db.updateConversation({ ...(await db.getConversation(src.id)), ourLang: "uk" });
+  await db.saveTurn(turnFor(src.id, "a", t + MIN));
+  await db.saveTurn(turnFor(src.id, "b", t + 2 * MIN));
+
+  const copy = await db.copyConversation(src.id, "Pharmacy (copy)", t + 10 * MIN);
+  assert.notEqual(copy.id, src.id);
+  assert.equal(copy.title, "Pharmacy (copy)");
+  assert.equal(copy.saved, true);
+  assert.equal(copy.ourLang, "uk");
+  assert.equal(copy.updatedAt, t + 10 * MIN);
+
+  const copied = await db.listTurns(copy.id);
+  assert.deepEqual(copied.map((x) => x.input.text), ["a", "b"]);
+  assert.ok(copied.every((x) => x.convId === copy.id && x.id !== "a" && x.id !== "b"));
+  assert.deepEqual((await db.listTurns(src.id)).map((x) => x.id), ["a", "b"]);
+
+  await db.deleteConversation(src.id);
+  assert.equal((await db.listTurns(copy.id)).length, 2);
+});

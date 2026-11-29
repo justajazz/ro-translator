@@ -98,6 +98,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 6px; border-radius: 10px; color: var(--text-2); }
 .ic { display: block; width: 22px; height: 22px; }
 .tr-actions .icon-btn { color: var(--tr-text); min-width: 32px; min-height: 32px; }
+/* Saved chat: the bookmark is filled, in the greens of the translation block. */
+#save-btn.saved { color: var(--tr-text); }
+#save-btn.saved .ic { fill: var(--tr-line); }
 .line .icon-btn { min-width: 28px; min-height: 28px; padding: 3px; }
 .line .ic { width: 18px; height: 18px; }
 .inline-ic { display: inline-flex; vertical-align: -4px; color: var(--text); }
