@@ -25,7 +25,7 @@ const state = {
   settings: loadSettings(),
   conv: null,
   turns: [],
-  learning: false,
+  learning: true,
   payloads: new Map(), // turn id -> attachment payload (memory only)
   pendingAttachment: null,
 };
@@ -90,8 +90,10 @@ async function renderDrawer() {
   $("conv-empty").hidden = convs.length > 0;
 }
 
+// Learning is on in every chat that opens, new or saved; the toggle turns it off for this chat only.
 async function openConversation(conv) {
   state.conv = conv;
+  state.learning = true;
   state.turns = markInterrupted(await state.db.listTurns(conv.id), t("err_interrupted"));
   renderHeader();
   renderFeed();
@@ -221,7 +223,6 @@ function fillSettings() {
   const s = state.settings;
   $("model-select").value = s.model;
   $("autospeak-check").checked = s.autoSpeak;
-  $("learning-check").checked = s.learning;
   $("demo-check").checked = s.demo;
   $("lang-select").value = s.uiLang;
 }
@@ -417,7 +418,6 @@ function bindEvents() {
 
   $("model-select").addEventListener("change", (e) => updateSettings({ model: e.target.value }));
   $("autospeak-check").addEventListener("change", (e) => updateSettings({ autoSpeak: e.target.checked }));
-  $("learning-check").addEventListener("change", (e) => updateSettings({ learning: e.target.checked }));
   $("demo-check").addEventListener("change", (e) => updateSettings({ demo: e.target.checked }));
   $("lang-select").addEventListener("change", (e) => {
     updateSettings({ uiLang: e.target.value });
@@ -546,7 +546,6 @@ async function start() {
   initAnalytics();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
   state.db = await openDb();
-  state.learning = state.settings.learning;
   bindEvents();
   await openConversation(await state.db.getScratch(Date.now()));
   document.dispatchEvent(new CustomEvent("app-ready"));

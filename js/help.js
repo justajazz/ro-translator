@@ -27,11 +27,22 @@ const HELP = {
     { title: "Озвучити й копіювати", text: "{volume} читає румунський текст уголос, {copy} копіює його для WhatsApp.", example: "" },
     { title: "Лічильник використання", text: "Застосунок рахує, як часто його відкривають і використовують (без текстів і ключів), щоб зрозуміти, чи він корисний.", example: "" },
   ],
+  ro: [
+    { title: "Traducere", text: "Scrieți sau atingeți {mic} și vorbiți. Limba este detectată automat: rusa sau ucraineana devine un mesaj gata în română, iar româna se traduce înapoi.", example: "он на улице? → E afară, jos?" },
+    { title: "Întrebare pentru Claude", text: "Începeți cu ? ca să întrebați ceva despre conversație în loc să traduceți.", example: "? что он имеет в виду" },
+    { title: "Lipiți un chat", text: "Lipiți mesaje copiate din WhatsApp: ora și numele se elimină, fiecare rând se traduce.", example: "[21:14, 27/11/2026] Ana: A ajuns" },
+    { title: "Fotografie sau PDF", text: "Atingeți {camera} ca să faceți o fotografie, să alegeți o captură de ecran sau un PDF. Textele scurte se traduc integral; la documentele lungi apare mai întâi un rezumat, apoi Traducere completă.", example: "Un panou, un ambalaj, o scrisoare" },
+    { title: "Învățare Aa", text: "Arată cum se citește textul românesc cu litere chirilice și accent și explică până la două cuvinte.", example: "E afară, jos? [е афарэ́, жос]" },
+    { title: "Salvați un chat", text: "Fiecare pornire începe un chat nou. Atingeți {bookmark} ca să păstrați un chat sub un nume și reveniți la el din {menu}.", example: "Ana, Medic" },
+    { title: "Citire și copiere", text: "{volume} citește româna cu voce tare, {copy} o copiază pentru WhatsApp.", example: "" },
+    { title: "Contor de utilizare", text: "Aplicația numără cât de des este deschisă și folosită (fără texte și fără chei), ca să se vadă dacă este utilă.", example: "" },
+  ],
 };
 
 const WELCOME = {
   en: { tagline: "Russian, Ukrainian and Romanian. Type, speak or take a photo.", keys: "Add API keys", demo: "Try demo", how: "How it works" },
   uk: { tagline: "Російська, українська та румунська. Пишіть, говоріть або фотографуйте.", keys: "Додати API-ключі", demo: "Спробувати демо", how: "Як це працює" },
+  ro: { tagline: "Rusă, ucraineană și română. Scrieți, vorbiți sau faceți o fotografie.", keys: "Adaugă cheile API", demo: "Încearcă demo", how: "Cum funcționează" },
 };
 
 export function helpSections() {
@@ -40,17 +51,27 @@ export function helpSections() {
 
 const REPO = "https://github.com/justajazz/ro-translator";
 const LINKS = {
-  en: { title: "Source code and instructions", repo: "Repository on GitHub", manual: "Manual (Ukrainian)", file: "MANUAL.uk.md", ru: "Инструкция на русском" },
-  uk: { title: "Код та інструкції", repo: "Репозиторій на GitHub", manual: "Інструкція українською", file: "MANUAL.uk.md", ru: "Инструкция на русском" },
+  en: { title: "Source code and instructions", repo: "Repository on GitHub" },
+  uk: { title: "Код та інструкції", repo: "Репозиторій на GitHub" },
+  ro: { title: "Cod sursă și instrucțiuni", repo: "Depozitul pe GitHub" },
 };
+// Each manual is named in its own language; the one in the interface language comes first.
+const MANUALS = [
+  { lang: "uk", label: "Інструкція українською" },
+  { lang: "ru", label: "Инструкция на русском" },
+  { lang: "en", label: "Manual in English" },
+  { lang: "ro", label: "Manual în română" },
+];
 
 export function renderHelp() {
-  const l = LINKS[getLang()] ?? LINKS.en;
+  const lang = getLang();
+  const l = LINKS[lang] ?? LINKS.en;
   const link = (href, label) => `<p><a href="${href}" target="_blank" rel="noopener">${e(label)}</a></p>`;
   const sections = helpSections().map((s) =>
     `<h3>${e(s.title)}</h3><p>${e(s.text)}</p>${s.example ? `<p class="example">${e(s.example)}</p>` : ""}`).join("");
-  return sections + `<h3>${e(l.title)}</h3>` + link(REPO, l.repo) +
-    link(`${REPO}/blob/main/${l.file}`, l.manual) + link(`${REPO}/blob/main/MANUAL.ru.md`, l.ru);
+  const manuals = [...MANUALS].sort((a, b) => (b.lang === lang) - (a.lang === lang))
+    .map((m) => link(`${REPO}/blob/main/MANUAL.${m.lang}.md`, m.label)).join("");
+  return sections + `<h3>${e(l.title)}</h3>` + link(REPO, l.repo) + manuals;
 }
 
 export function needsWelcome(settings) {

@@ -44,3 +44,20 @@ test("help ends with links to the repository and the manual", () => {
   setLang("uk");
   assert.match(renderHelp(), /Код та інструкції/);
 });
+
+import { existsSync } from "node:fs";
+
+test("help and welcome in Romanian", () => {
+  setLang("ro");
+  assert.equal(helpSections()[0].title, "Traducere");
+  assert.equal(helpSections().length, 8);
+  assert.match(renderWelcome(), /Adaugă cheile API/);
+});
+
+test("help links the manual in every language, and the files exist", () => {
+  const html = renderHelp();
+  for (const lang of ["en", "uk", "ru", "ro"]) {
+    assert.match(html, new RegExp(`blob/main/MANUAL\.${lang}\.md`), lang);
+    assert.ok(existsSync(new URL(`../MANUAL.${lang}.md`, import.meta.url)), `MANUAL.${lang}.md`);
+  }
+});

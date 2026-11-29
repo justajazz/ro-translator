@@ -15,16 +15,16 @@ beforeEach(() => { globalThis.localStorage = memoryStorage(); });
 
 test("defaults", () => {
   assert.deepEqual(DEFAULT_SETTINGS, {
-    anthropicKey: "", openaiKey: "", model: "sonnet", autoSpeak: false, learning: false, demo: false, lockCredentialId: "", uiLang: "uk",
+    anthropicKey: "", openaiKey: "", model: "sonnet", autoSpeak: false, demo: false, lockCredentialId: "", uiLang: "uk",
   });
   assert.deepEqual(loadSettings(), DEFAULT_SETTINGS);
 });
 
 test("saveSettings merges and persists", () => {
   saveSettings({ model: "haiku" });
-  const s = saveSettings({ learning: true });
+  const s = saveSettings({ autoSpeak: true });
   assert.equal(s.model, "haiku");
-  assert.equal(s.learning, true);
+  assert.equal(s.autoSpeak, true);
   assert.deepEqual(loadSettings(), s);
 });
 
@@ -37,4 +37,8 @@ test("throwing localStorage gives defaults without an exception", () => {
 test("broken JSON gives defaults", () => {
   localStorage.setItem("rotranslator.settings", "{not json");
   assert.deepEqual(loadSettings(), DEFAULT_SETTINGS);
+});
+
+test("learning is not a setting: every chat opens with it on", () => {
+  assert.equal("learning" in DEFAULT_SETTINGS, false);
 });

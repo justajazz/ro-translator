@@ -7,8 +7,24 @@ import { loadSettings } from "../js/settings.js";
 
 afterEach(() => setLang("en"));
 
-test("English and Ukrainian have the same keys", () => {
-  assert.deepEqual(Object.keys(STRINGS.uk).sort(), Object.keys(STRINGS.en).sort());
+test("every interface language has the same keys", () => {
+  assert.deepEqual(Object.keys(STRINGS).sort(), ["en", "ro", "uk"]);
+  for (const lang of ["uk", "ro"]) assert.deepEqual(Object.keys(STRINGS[lang]).sort(), Object.keys(STRINGS.en).sort(), lang);
+});
+
+test("Romanian interface", () => {
+  setLang("ro");
+  assert.equal(getLang(), "ro");
+  assert.equal(t("retry"), "Reîncearcă");
+  assert.equal(t("learningToggle"), "Aa învățare");
+});
+
+import { readFileSync } from "node:fs";
+
+test("settings screen offers Romanian and has no learning-by-default switch", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /<option value="ro">Română<\/option>/);
+  assert.doesNotMatch(html, /learning-check/);
 });
 
 test("t follows the current language", () => {

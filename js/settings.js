@@ -7,7 +7,6 @@ export const DEFAULT_SETTINGS = Object.freeze({
   openaiKey: "",
   model: "sonnet",
   autoSpeak: false,
-  learning: false,
   demo: false,
   lockCredentialId: "",
   uiLang: "uk",
