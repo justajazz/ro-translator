@@ -65,12 +65,13 @@ function bodyHtml(turn, learning) {
       `<div class="doc"><div class="doc-summary">${e(r.summary)}</div>${full}</div>`;
   }
 
+  // Their Romanian: the translation into our language gets a purple block; the speaker stays on the original.
   if (r.source_lang === "ro") {
-    const main = att
-      ? `<div class="plain">${e(r.translation)}</div>`
-      : `<div class="minor">${e(r.translation)}</div>`;
+    const block =
+      `<div class="tr tr-ro"><div class="tr-text">${e(r.translation)}</div>` +
+      `<div class="tr-actions">${button("copy", id, t("ariaCopy"), COPY_ICON)}</div></div>`;
     return sourceLine(turn, { tag: "RO", transcription: showTc && !att ? r.transcription : "", speak: !att && turn.input.text }) +
-      main + wordsHtml(r.words, learning);
+      block + wordsHtml(r.words, learning);
   }
 
   const block =

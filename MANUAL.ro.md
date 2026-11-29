@@ -51,7 +51,7 @@ imediat.
 ## 3. Cum se folosește
 
 - **Traducere.** Scrieți sau atingeți microfonul și vorbiți. Limba este detectată automat: o frază în
-  rusă sau ucraineană devine română (în blocul verde), româna se traduce în limba dumneavoastră. Sub
+  rusă sau ucraineană devine română (în blocul verde), româna se traduce în limba dumneavoastră (în blocul violet). Sub
   traducerea în română, cu gri, apare traducerea înapoi, ca să verificați sensul.
 - **Citire și copiere.** Butonul difuzor citește textul românesc cu voce tare — util la magazin sau la
   medic. Butonul de copiere vă permite să lipiți traducerea în WhatsApp.

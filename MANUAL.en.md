@@ -51,7 +51,7 @@ screen opens only with Face ID, a fingerprint or the phone PIN.
 
 - **Translation.** Type, or tap the microphone and speak. The language is detected automatically: a
   Russian or Ukrainian phrase becomes Romanian (in the green block), Romanian is translated into your
-  language. Under the Romanian translation, in grey, is the back-translation, so you can check the meaning.
+  language (in the purple block). Under the Romanian translation, in grey, is the back-translation, so you can check the meaning.
 - **Speak and copy.** The speaker button reads the Romanian text aloud — handy in a shop or at the
   doctor's. The copy button lets you paste the translation into WhatsApp.
 - **WhatsApp chats.** Copy several messages and paste them: times and names are removed, each line is

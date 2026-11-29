@@ -37,15 +37,17 @@ test("Ukrainian phrase gets a UA tag", () => {
   assert.match(renderTurn(turn({ result: result({ source_lang: "uk" }) }), { learning: false }), /class="tag">UA</);
 });
 
-test("their phrase: RO tag, small translation, speak button on the original", () => {
+test("their phrase: RO tag, purple block with the translation, speak button on the original", () => {
   const html = renderTurn(turn({
     input: { text: "A ajuns", mode: "translate", attachment: null },
     result: result({ source_lang: "ro", translation: "Приехал.", back_translation: "", transcription: "а ажу́нс" }),
   }), { learning: false });
   assert.match(html, /class="tag">RO</);
-  assert.match(html, /class="minor">Приехал\.</);
+  assert.match(html, /class="tr tr-ro"><div class="tr-text">Приехал\.</);
+  assert.match(html, /data-action="copy" data-turn-id="t1"/);
   assert.match(html, /data-action="speak-source" data-turn-id="t1"/);
-  assert.doesNotMatch(html, /class="tr"/);
+  assert.doesNotMatch(html, /data-action="speak"/);
+  assert.doesNotMatch(html, /class="minor"/);
 });
 
 test("learning off hides transcriptions", () => {
@@ -96,7 +98,7 @@ test("photo turn shows the thumbnail and a readable translation", () => {
   }), { learning: false });
   assert.match(html, /<img class="thumb" src="data:image\/jpeg;base64,AAA"/);
   assert.match(html, /<button class="thumb-btn" data-action="view-image" data-turn-id="t1"/);
-  assert.match(html, /class="plain">Выход</);
+  assert.match(html, /class="tr tr-ro"><div class="tr-text">Выход</);
 });
 
 test("error: message and Retry, input still visible", () => {

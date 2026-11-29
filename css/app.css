@@ -66,14 +66,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tag { font-size: 11px; color: var(--muted); }
 .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
 .src { white-space: pre-wrap; }
-.tc, .minor, .back, .claude-text, .words { font-size: 13px; color: var(--muted); }
-.minor, .back { font-style: italic; white-space: pre-wrap; }
+.tc, .back, .claude-text, .words { font-size: 13px; color: var(--muted); }
+.back { font-style: italic; white-space: pre-wrap; }
 .plain { white-space: pre-wrap; }
 
 .tr { background: var(--tr-bg); border: 1px solid var(--tr-line); border-radius: var(--radius); padding: 10px 12px; margin-top: 4px; }
 .tr-text { font-size: 19px; font-weight: 600; color: var(--tr-text); white-space: pre-wrap; }
 .tr-tc { font-size: 13px; color: var(--tr-muted); }
 .tr-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 4px; }
+/* Their Romanian translated into our language: the same block in purple. */
+.tr-ro { --tr-bg: #f5f3fd; --tr-line: #c4b8f0; --tr-text: #3c2a7a; --tr-muted: #6a55b0; }
+@media (prefers-color-scheme: dark) {
+  .tr-ro { --tr-bg: #1f1b2e; --tr-line: #534ab7; --tr-text: #d3cff7; --tr-muted: #afa9ec; }
+}
 
 .claude { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 8px 10px; margin-top: 4px; }
 .claude-text { white-space: pre-wrap; }
