@@ -115,6 +115,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .icon-btn:active { background: var(--surface); }
 .text-btn { font-size: 14px; font-weight: 600; color: var(--accent); padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; align-self: flex-start; }
 
+/* A photo or PDF is being dragged over the window. */
+.app.dropping { outline: 2px dashed var(--tr-line); outline-offset: -6px; border-radius: var(--radius); }
+
 .composer { border-top: 1px solid var(--line); padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px); }
 .composer-row { display: flex; align-items: flex-end; gap: 8px; }
 .composer textarea {

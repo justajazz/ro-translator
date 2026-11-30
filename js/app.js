@@ -12,7 +12,7 @@ import { t, setLang, applyStatic } from "./i18n.js";
 import { createRecorder, isTooShort } from "./recorder.js";
 import { getTranscriber } from "./stt/index.js";
 import { initAnalytics, countEvent, eventFor, CONSOLE_LINKS } from "./analytics.js";
-import { checkPdf, prepareImage, preparePdf } from "./media.js";
+import { checkPdf, pickFile, prepareImage, preparePdf } from "./media.js";
 import { claudeCost, speechCost, recordSpend, loadSpend, renderSpend } from "./spend.js";
 import { isLockAvailable, createLock, unlock, maskKey } from "./lock.js";
 import { renderHelp, renderWelcome, needsWelcome } from "./help.js";
@@ -432,6 +432,8 @@ function bindEvents() {
   $("viewer").addEventListener("click", () => { $("viewer").hidden = true; $("viewer-img").src = ""; });
   $("photo-btn").addEventListener("click", () => $("file-input").click());
   $("file-input").addEventListener("change", onFileChosen);
+  $("input").addEventListener("paste", onPaste);
+  bindDrop();
   $("input").addEventListener("input", autoGrow);
   $("feed").addEventListener("click", onFeedClick);
   $("menu-btn").addEventListener("click", () => openScreen("drawer"));
@@ -483,7 +485,49 @@ function bindEvents() {
 async function onFileChosen(event) {
   const file = event.target.files?.[0];
   event.target.value = "";
+  if (file) await attachFile(file);
+}
+
+// Ctrl+V of a copied photo or screenshot goes the same way as the photo button.
+// Plain text pastes as usual.
+function onPaste(event) {
+  const file = pickFile(event.clipboardData);
   if (!file) return;
+  event.preventDefault();
+  attachFile(file);
+}
+
+// A photo or PDF dragged onto the window. While a screen or dialog is open, drops are ignored.
+function bindDrop() {
+  const app = $("app");
+  const hasFiles = (e) => Array.from(e.dataTransfer?.types ?? []).includes("Files");
+  let depth = 0;
+  const reset = () => { depth = 0; app.classList.remove("dropping"); };
+  window.addEventListener("dragenter", (e) => {
+    if (!hasFiles(e)) return;
+    depth += 1;
+    app.classList.add("dropping");
+  });
+  window.addEventListener("dragleave", (e) => {
+    if (!hasFiles(e)) return;
+    depth -= 1;
+    if (depth <= 0) reset();
+  });
+  window.addEventListener("dragover", (e) => {
+    if (hasFiles(e)) e.preventDefault();
+  });
+  window.addEventListener("drop", (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    reset();
+    if (document.querySelector(".screen:not([hidden]), .drawer:not([hidden]), .overlay:not([hidden]), .viewer:not([hidden])")) return;
+    const file = pickFile(e.dataTransfer);
+    if (file) attachFile(file);
+    else toast(t("err_file_type"));
+  });
+}
+
+async function attachFile(file) {
   try {
     if (file.type === "application/pdf") {
       const problem = checkPdf(file.size);

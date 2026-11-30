@@ -23,3 +23,34 @@ test("PDF size limit is 10 MB", () => {
 test("thumbnails are sharp enough for high-density screens", () => {
   assert.equal(THUMB_SIDE, 480);
 });
+
+const file = (name, type) => ({ name, type });
+
+test("pasted or dropped photo is picked from the files list", async () => {
+  const { pickFile } = await import("../js/media.js");
+  const photo = file("shot.png", "image/png");
+  assert.equal(pickFile({ files: [file("notes.txt", "text/plain"), photo] }), photo);
+});
+
+test("a PDF is picked too", async () => {
+  const { pickFile } = await import("../js/media.js");
+  const pdf = file("bill.pdf", "application/pdf");
+  assert.equal(pickFile({ files: [pdf] }), pdf);
+});
+
+test("clipboard image that only shows up in items is picked", async () => {
+  const { pickFile } = await import("../js/media.js");
+  const photo = file("image.png", "image/png");
+  const items = [
+    { kind: "string", type: "text/html", getAsFile: () => null },
+    { kind: "file", type: "image/png", getAsFile: () => photo },
+  ];
+  assert.equal(pickFile({ files: [], items }), photo);
+});
+
+test("plain text or nothing gives no file", async () => {
+  const { pickFile } = await import("../js/media.js");
+  assert.equal(pickFile({ files: [], items: [{ kind: "string", type: "text/plain", getAsFile: () => null }] }), null);
+  assert.equal(pickFile({ files: [file("a.txt", "text/plain")] }), null);
+  assert.equal(pickFile(null), null);
+});

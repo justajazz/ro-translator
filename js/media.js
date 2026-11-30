@@ -39,3 +39,19 @@ export async function preparePdf(file) {
   }
   return { base64: btoa(binary), name: file.name };
 }
+
+const isAttachable = (f) => !!f && (f.type === "application/pdf" || f.type?.startsWith("image/"));
+
+// First photo or PDF in a paste or drop (a DataTransfer); null when there is none.
+// Some browsers put a copied image only in `items`, not in `files`.
+export function pickFile(data) {
+  if (!data) return null;
+  const fromFiles = Array.from(data.files ?? []).find(isAttachable);
+  if (fromFiles) return fromFiles;
+  for (const item of Array.from(data.items ?? [])) {
+    if (item.kind !== "file") continue;
+    const f = item.getAsFile();
+    if (isAttachable(f)) return f;
+  }
+  return null;
+}

@@ -79,7 +79,8 @@ imediat.
 - **Fotografii și PDF.** Butonul cameră: faceți o fotografie, alegeți o captură de ecran sau un PDF (până
   la 10 MB). Textul scurt (un panou, un ambalaj) se traduce integral; pentru un document lung primiți
   mai întâi un rezumat — ce este, ce vi se cere, termene și sume — iar traducerea completă prin butonul
-  **Traducere completă**.
+  **Traducere completă**. Pe calculator puteți și lipi în câmpul de mesaj o imagine sau o captură copiată
+  cu Ctrl+V ori trage o fotografie sau un PDF în fereastră.
 
 <p align="center"><img src="docs/screenshots/ro/photo-pdf.png" width="270" alt="Fotografia unui panou și o factură PDF"><br><sub>Fotografia unui panou și o factură PDF</sub></p>
 

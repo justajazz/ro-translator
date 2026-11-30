@@ -78,7 +78,8 @@ screen opens only with Face ID, a fingerprint or the phone PIN.
 - **Photos and PDF.** The camera button: take a photo, choose a screenshot or a PDF (up to 10 MB). Short
   text (a sign, a package) is translated in full; for a long document you first get a summary — what it
   is, what is required from you, deadlines and amounts — and the full translation with the
-  **Full translation** button.
+  **Full translation** button. On a computer you can also paste a copied picture or screenshot into the
+  message field with Ctrl+V, or drag a photo or PDF into the window.
 
 <p align="center"><img src="docs/screenshots/en/photo-pdf.png" width="270" alt="A sign photo and a PDF bill"><br><sub>A sign photo and a PDF bill</sub></p>
 
