@@ -142,3 +142,23 @@ test("voice turn without a correction shows what was heard", () => {
   assert.match(renderTurn(voiced, { learning: false }), /class="src">он на улице\?</);
   assert.equal(sourceText(voiced), "он на улице?");
 });
+
+test("photo waiting to be sent shows its thumbnail and a remove button", async () => {
+  const { pendingAttachmentHtml } = await import("../js/render.js");
+  const html = pendingAttachmentHtml({ kind: "image", name: "shot.png", thumb: "data:image/jpeg;base64,AAA" });
+  assert.match(html, /<img class="thumb" src="data:image\/jpeg;base64,AAA"/);
+  assert.match(html, /data-action="remove-attachment"/);
+  assert.match(html, /aria-label="Remove attachment"/);
+});
+
+test("PDF waiting to be sent shows its name", async () => {
+  const { pendingAttachmentHtml } = await import("../js/render.js");
+  const html = pendingAttachmentHtml({ kind: "pdf", name: "bill <1>.pdf" });
+  assert.match(html, /bill &lt;1&gt;\.pdf/);
+  assert.match(html, /data-action="remove-attachment"/);
+});
+
+test("nothing waiting renders nothing", async () => {
+  const { pendingAttachmentHtml } = await import("../js/render.js");
+  assert.equal(pendingAttachmentHtml(null), "");
+});

@@ -115,6 +115,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .icon-btn:active { background: var(--surface); }
 .text-btn { font-size: 14px; font-weight: 600; color: var(--accent); padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; align-self: flex-start; }
 
+/* Photo or PDF waiting above the message field until it is sent. */
+.pending { padding: 0 0 8px 44px; }
+.pending[hidden] { display: none; }
+.pending-att { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
+.pending-att .thumb { width: auto; max-width: 120px; max-height: 96px; }
+.pending-att .file { border: 1px solid var(--line); border-radius: 8px; padding: 6px 36px 6px 10px; max-width: 100%; overflow-wrap: anywhere; }
+.pending-remove { position: absolute; top: -8px; right: -8px; min-width: 26px; min-height: 26px; padding: 3px; border-radius: 50%; background: var(--text); color: var(--bg); }
+.pending-remove .ic { width: 16px; height: 16px; }
+.pending-att .file + .pending-remove { top: 50%; right: 4px; transform: translateY(-50%); background: none; color: var(--text-2); }
+
 /* A photo or PDF is being dragged over the window. */
 .app.dropping { outline: 2px dashed var(--tr-line); outline-offset: -6px; border-radius: var(--radius); }
 

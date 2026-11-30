@@ -60,7 +60,8 @@ imediat.
 
 - **Traducere.** Scrieți sau atingeți microfonul și vorbiți. Limba este detectată automat: o frază în
   rusă sau ucraineană devine română (în blocul verde), româna se traduce în limba dumneavoastră (în blocul violet). Sub
-  traducerea în română, cu gri, apare traducerea înapoi, ca să verificați sensul.
+  traducerea în română, cu gri, apare traducerea înapoi, ca să verificați sensul. Pe calculator **Enter** trimite mesajul, iar **Shift+Enter** începe un rând
+  nou; pe telefon trimiteți cu butonul.
 - **Citire și copiere.** Butonul difuzor citește textul românesc cu voce tare — util la magazin sau la
   medic. Butonul de copiere vă permite să lipiți traducerea în WhatsApp.
 
@@ -80,7 +81,8 @@ imediat.
   la 10 MB). Textul scurt (un panou, un ambalaj) se traduce integral; pentru un document lung primiți
   mai întâi un rezumat — ce este, ce vi se cere, termene și sume — iar traducerea completă prin butonul
   **Traducere completă**. Pe calculator puteți și lipi în câmpul de mesaj o imagine sau o captură copiată
-  cu Ctrl+V ori trage o fotografie sau un PDF în fereastră.
+  cu Ctrl+V ori trage o fotografie sau un PDF în fereastră. Fotografia așteaptă mai întâi deasupra
+  câmpului de mesaj: adăugați o întrebare sau un comentariu dacă doriți, apoi trimiteți; crucea o elimină.
 
 <p align="center"><img src="docs/screenshots/ro/photo-pdf.png" width="270" alt="Fotografia unui panou și o factură PDF"><br><sub>Fotografia unui panou și o factură PDF</sub></p>
 

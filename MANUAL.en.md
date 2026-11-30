@@ -59,7 +59,8 @@ screen opens only with Face ID, a fingerprint or the phone PIN.
 
 - **Translation.** Type, or tap the microphone and speak. The language is detected automatically: a
   Russian or Ukrainian phrase becomes Romanian (in the green block), Romanian is translated into your
-  language (in the purple block). Under the Romanian translation, in grey, is the back-translation, so you can check the meaning.
+  language (in the purple block). Under the Romanian translation, in grey, is the back-translation, so you can check the meaning. On a computer **Enter** sends the message and **Shift+Enter** starts a new
+  line; on a phone the send button sends.
 - **Speak and copy.** The speaker button reads the Romanian text aloud — handy in a shop or at the
   doctor's. The copy button lets you paste the translation into WhatsApp.
 
@@ -79,7 +80,8 @@ screen opens only with Face ID, a fingerprint or the phone PIN.
   text (a sign, a package) is translated in full; for a long document you first get a summary — what it
   is, what is required from you, deadlines and amounts — and the full translation with the
   **Full translation** button. On a computer you can also paste a copied picture or screenshot into the
-  message field with Ctrl+V, or drag a photo or PDF into the window.
+  message field with Ctrl+V, or drag a photo or PDF into the window. The photo first waits above the
+  message field: add a question or a comment if you like, then send; the cross removes it.
 
 <p align="center"><img src="docs/screenshots/en/photo-pdf.png" width="270" alt="A sign photo and a PDF bill"><br><sub>A sign photo and a PDF bill</sub></p>
 

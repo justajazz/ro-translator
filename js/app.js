@@ -5,7 +5,8 @@ import { createBusyGuard, loadWithRetry } from "./guard.js";
 import { buildRequest, askClaude, describeError, TranslateError } from "./claude.js";
 import { openDb } from "./storage.js";
 import { loadSettings, saveSettings } from "./settings.js";
-import { renderTurn, renderConversationList, sourceText } from "./render.js";
+import { renderTurn, renderConversationList, sourceText, pendingAttachmentHtml } from "./render.js";
+import { isSendKey } from "./composer.js";
 import { createDemoClient } from "./demoClient.js";
 import { speak } from "./tts.js";
 import { t, setLang, applyStatic } from "./i18n.js";
@@ -170,6 +171,7 @@ export async function send(rawText, attachment = null, { voice = false } = {}) {
     state.turns.push(turn);
     await state.db.saveTurn(turn);
     $("input").value = "";
+    if (attachment && attachment === state.pendingAttachment) setPending(null);
   } finally {
     sending = false;
   }
@@ -427,7 +429,15 @@ async function onSavedChatMenu() {
 }
 
 function bindEvents() {
-  $("send-btn").addEventListener("click", () => send($("input").value));
+  $("send-btn").addEventListener("click", sendComposer);
+  $("input").addEventListener("keydown", (event) => {
+    if (!isSendKey(event, { touch: isTouchDevice() })) return;
+    event.preventDefault();
+    sendComposer();
+  });
+  $("pending").addEventListener("click", (event) => {
+    if (event.target.closest('[data-action="remove-attachment"]')) setPending(null);
+  });
   $("mic-btn").addEventListener("click", onMicClick);
   $("viewer").addEventListener("click", () => { $("viewer").hidden = true; $("viewer-img").src = ""; });
   $("photo-btn").addEventListener("click", () => $("file-input").click());
@@ -527,6 +537,25 @@ function bindDrop() {
   });
 }
 
+// The text in the field and the photo or PDF waiting above it go together.
+function sendComposer() {
+  return send($("input").value, state.pendingAttachment);
+}
+
+// A phone or tablet without a mouse: there Enter makes a new line.
+function isTouchDevice() {
+  return globalThis.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? false;
+}
+
+function setPending(attachment) {
+  state.pendingAttachment = attachment;
+  const box = $("pending");
+  box.innerHTML = pendingAttachmentHtml(attachment);
+  box.hidden = !attachment;
+}
+
+// A chosen, pasted or dropped photo or PDF waits above the message field until it is sent,
+// so a question or a comment can be added to it.
 async function attachFile(file) {
   try {
     if (file.type === "application/pdf") {
@@ -536,10 +565,10 @@ async function attachFile(file) {
         return;
       }
       const pdf = await preparePdf(file);
-      await send($("input").value, { kind: "pdf", name: pdf.name, base64: pdf.base64 });
+      setPending({ kind: "pdf", name: pdf.name, base64: pdf.base64 });
     } else if (file.type.startsWith("image/")) {
       const image = await prepareImage(file);
-      await send($("input").value, { kind: "image", name: file.name, base64: image.base64, thumb: image.thumb, full: `data:image/jpeg;base64,${image.base64}` });
+      setPending({ kind: "image", name: file.name, base64: image.base64, thumb: image.thumb, full: `data:image/jpeg;base64,${image.base64}` });
     } else {
       toast(t("err_file_type"));
     }
@@ -571,7 +600,7 @@ async function onMicClick() {
         return;
       }
       countEvent("voice");
-      await send(text, null, { voice: true });
+      await send(text, state.pendingAttachment, { voice: true });
     } catch (err) {
       toast(err.message);
     }

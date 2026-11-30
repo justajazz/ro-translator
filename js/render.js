@@ -27,6 +27,15 @@ function attachmentHtml(att, id) {
   return `<div class="file">${icon("file")} ${e(att.name || t("document"))}</div>`;
 }
 
+// A photo or PDF chosen, pasted or dropped, waiting above the message field until it is sent.
+export function pendingAttachmentHtml(att) {
+  if (!att) return "";
+  const preview = att.kind === "image" && att.thumb
+    ? `<img class="thumb" src="${e(att.thumb)}" alt="${e(att.name || t("photo"))}">`
+    : `<div class="file">${icon("file")} ${e(att.name || t("document"))}</div>`;
+  return `<div class="pending-att">${preview}<button class="icon-btn pending-remove" data-action="remove-attachment" aria-label="${e(t("ariaRemoveAttachment"))}">${icon("close")}</button></div>`;
+}
+
 function wordsHtml(words, learning) {
   if (!learning || !words?.length) return "";
   const items = words.map((w) => `<li>${e(w.word)} — ${e(w.meaning)}</li>`).join("");
